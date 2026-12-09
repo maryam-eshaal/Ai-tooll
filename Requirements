@@ -12,6 +12,7 @@ youtube-transcript-api>=1.0.0
 yt-dlp
 replicate>=0.30.0
 requests
-openai>=1.0.0
-openai
+streamlit
+google-generativeai
+groq
 streamlit
