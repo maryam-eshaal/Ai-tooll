@@ -844,3 +844,4 @@ with tab_edit:
                 use_container_width=True,
             )
         st.download_button("⬇ Download edited file", res["bytes"], res["name"])
+from openai import OpenAI
