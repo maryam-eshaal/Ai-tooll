@@ -14,7 +14,6 @@ from functools import lru_cache
 import requests
 import streamlit as st
 import streamlit.components.v1 as components
-from openai import OpenAI
 
 st.set_page_config(page_title="AI Learning Studio", page_icon="🎓", layout="wide")
 
