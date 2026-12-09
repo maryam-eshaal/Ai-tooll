@@ -1,0 +1,61 @@
+# 🎓 AI Learning Studio
+
+A simple Streamlit app that turns uploaded files and YouTube videos into study material.
+
+## Features
+
+- **Welcome screen** with a simple tabbed interface
+- **Upload** PDF, Word, PowerPoint, text, audio and video files (audio/video is transcribed with **Whisper**)
+- **Quizzes**: wrong answers in red, correct answers in green, confetti and congratulations when you pass (60%+), motivational quotes for low scores
+- **Flashcards**: flip, previous and next
+- **Mind maps** (Graphviz) and **graphs** (Plotly)
+- **Audio overview** (OpenAI text-to-speech)
+- **Educational video summary**: narrated slides with images from **GPT Image** (`gpt-image-1`) or **FLUX** (via Replicate)
+- **YouTube to podcast**: a 10 to 15 minute podcast with two AI voices (Alex and Sam) covering the full video
+- **Exact file editing**: edits `.docx`, `.pptx` and text-based files and changes only what you ask for. It compares text character by character and keeps run-level formatting. A table shows every change before you download.
+
+## Files
+
+- `app.py`
+- `requirements.txt`
+- `README.md`
+
+## Run locally
+
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+Use Python 3.11 or 3.12.
+
+## Deploy on Streamlit Community Cloud
+
+1. Push the three files to a GitHub repository.
+2. Go to https://share.streamlit.io, click **New app**, and select the repo and `app.py`.
+3. Under **Advanced settings**, choose Python 3.11 and add your secrets:
+
+```toml
+OPENAI_API_KEY = "sk-..."
+REPLICATE_API_TOKEN = "r8_..."   # optional, only for FLUX images
+```
+
+You can also paste keys into the app sidebar instead.
+
+## Models used
+
+| Task | Model |
+| --- | --- |
+| Text generation | `gpt-4o-mini` (selectable in sidebar) |
+| Speech to text | `whisper-1` |
+| Text to speech | `tts-1` |
+| Images | `gpt-image-1` or FLUX schnell (`black-forest-labs/flux-schnell` on Replicate) |
+
+## Notes and limits
+
+- `gpt-image-1` may require OpenAI organization verification. If image generation fails, the app falls back to plain text slides.
+- YouTube: the app uses the video's captions first. If none are available, it downloads the audio and transcribes it with Whisper (25 MB limit). YouTube sometimes blocks cloud server IPs, so very long videos or blocked videos may fail. Running locally is more reliable.
+- Podcast generation of a long video makes many API calls and can take several minutes.
+- File editing replaces existing text only. It does not add new paragraphs, and it can't edit PDFs or text inside images. Hyperlink text in Word files is not edited.
+- Uploaded content is limited to the first ~50,000 characters for quizzes, flashcards and other study tools.
+- API usage is billed to your OpenAI and Replicate accounts.
